@@ -10,10 +10,11 @@
     </ContentPage.BindingContext>
 
     <ContentPage.Resources>
-        <x:String x:Key="PathData" >M14.958001,14.880005C11.712001,15.658997 8.1829996,17.106995 7.4849997,19.033997 7.2039995,19.811005 7.4359999,20.733002 8.1600008,21.779007L10.726001,19.212997 12.006,20.494003 9.6400003,22.858994C10.162,23.057999,10.645,23.169006,11.071,23.169006L11.072,23.169006C11.734,23.169006 12.251,22.944 12.748,22.436996 14.151,21.003006 14.794,17.789993 14.958001,14.880005z M17.013,12.417999L17,13.643005C16.977001,15.863998 16.656002,21.304001 14.177001,23.835999 13.31,24.720993 12.266,25.169006 11.072,25.169006 10.174001,25.169006 9.1820002,24.891998 8.1260004,24.373001L5.2629995,27.237 3.9819994,25.957001 6.729001,23.210007C5.4420004,21.492004 5.059001,19.860992 5.604001,18.354004 6.915,14.729996 13.179,13.158005 15.811,12.651001z M2,11L2,30 20,30 20,11z M2,2L2,8 20,8 20,2z M0,0L22,0 22,8.1670074 22,11 22,24.843994 25,21.311996 25,9 29.313,3.6880035 31.710999,6.125 28,10.796997 28,23 22,28.990005 22,32 0,32 0,11 0,8.1670074z</x:String>
+        <x:String x:Key="PathData" >M24,17.000001L24,26.000002 27,26.000002 27,17.000001z M22,15.000001L29,15.000001 29,28.000002 22,28.000002z M6,14.000001L6,26.000002 9,26.000002 9,14.000001z M4,12.000001L11,12.000001 11,28.000002 4,28.000002z M15,4.0000005L15,26 18,26 18,4.0000005z M13,2.0000005L20,2.0000005 20,28 13,28z M0,0L2,0 2,30 32,30 32,32 0,32z</x:String>
     </ContentPage.Resources>
 
-    <Border Margin="{OnPlatform Android=10,Default=25,iOS=10}"
+
+        <Border Margin="{OnPlatform Android=10,Default=25,iOS=10}"
             StrokeThickness="1" Stroke="Black"
             StrokeShape="RoundRectangle 15">
 
@@ -26,7 +27,7 @@
                              Padding="8, 3, 8, 3"  
                              Stroke="Transparent">
                         <StackLayout Orientation="Horizontal">
-                            <Label Text="{Binding Item.year, StringFormat='{}{0:yyyy}'}"
+                            <Label Text="{Binding Item.Year, StringFormat='{}{0:yyyy}'}"
                                        TextColor="Black"
                                        FontSize="14"
                                        HorizontalOptions="Center"
@@ -39,7 +40,7 @@
                                        VerticalOptions="Center"/>   
                             <BoxView WidthRequest="5" 
                              BackgroundColor="Transparent"/>
-                            <Label Text="{Binding Item.yValue}"
+                            <Label Text="{Binding Item.YValue}"
                                        TextColor="Black"
                                        FontSize="14"
                                        HorizontalOptions="Center"
@@ -67,7 +68,7 @@
                         <Label Text="Building Variance Indicators in .NET MAUI Toolkit Charts to Visualize Natural Gas Price Volatility"
                                FontAttributes="Bold"
                                FontSize="{OnPlatform Android=12,Default=16,iOS=12}" />
-                        <Label Text="Natural Gas Price Volatility Analysis 2014-2023"
+                        <Label Text="Natural Gas Price Volatility Analysis 2014-2024"
                                FontSize="{OnPlatform Android=10,Default=12,iOS=10}" />
                     </StackLayout>
                 </Grid>
@@ -78,48 +79,37 @@
             </syncfusion:SfCartesianChart.TooltipBehavior>
 
             <syncfusion:SfCartesianChart.XAxes>
-                <syncfusion:DateTimeAxis Interval="2"  IntervalType="Years" >
+                <syncfusion:DateTimeAxis Interval="2" IntervalType="Years" >
                     <syncfusion:DateTimeAxis.Title>
                         <syncfusion:ChartAxisTitle Text="Time Period (Years)" />
                     </syncfusion:DateTimeAxis.Title>
-                    <syncfusion:DateTimeAxis.MajorTickStyle>
-                        <syncfusion:ChartAxisTickStyle Stroke="Transparent" TickSize="0" />
-                    </syncfusion:DateTimeAxis.MajorTickStyle>
                     <syncfusion:DateTimeAxis.AxisLineStyle>
-                        <syncfusion:ChartLineStyle Stroke="#888888" StrokeWidth="1"/>
+                        <syncfusion:ChartLineStyle Stroke="#888888"/>
                     </syncfusion:DateTimeAxis.AxisLineStyle>
                 </syncfusion:DateTimeAxis>
             </syncfusion:SfCartesianChart.XAxes>
 
             <syncfusion:SfCartesianChart.YAxes>
-                <syncfusion:NumericalAxis   Interval="1" >
+                <syncfusion:NumericalAxis Maximum="5.5" Interval="1" >
                     <syncfusion:NumericalAxis.Title>
                         <syncfusion:ChartAxisTitle Text="Price (USD per Million BTU)" />
                     </syncfusion:NumericalAxis.Title>
-                    <syncfusion:NumericalAxis.MajorTickStyle>
-                        <syncfusion:ChartAxisTickStyle Stroke="Transparent" TickSize="0" />
-                    </syncfusion:NumericalAxis.MajorTickStyle>
-                    <syncfusion:NumericalAxis.AxisLineStyle>
-                        <syncfusion:ChartLineStyle StrokeWidth="1" />
-                    </syncfusion:NumericalAxis.AxisLineStyle>
-
                 </syncfusion:NumericalAxis>
             </syncfusion:SfCartesianChart.YAxes>
 
             <syncfusion:SfCartesianChart.Series>
                 <syncfusion:ColumnSeries ItemsSource="{Binding Data}"
-                                           XBindingPath="year"
-                                           YBindingPath="yValue"
+                                           XBindingPath="Year"
+                                           YBindingPath="YValue"
                                            EnableTooltip="True"
-                                           Fill="#7bb4eb" 
+                                           Fill="#7bb4eb"
                                            ShowDataLabels="False"
-                                           TooltipTemplate="{StaticResource tooltipTemplate}"
-                                           Label="Column Value">
+                                           TooltipTemplate="{StaticResource tooltipTemplate}">
                 </syncfusion:ColumnSeries>
                 <local:RangeColumnSeriesExt ItemsSource="{Binding Data}"
-                                             XBindingPath="year"
-                                             High="high"
-                                             Low="low"
+                                             XBindingPath="Year"
+                                             High="High"
+                                             Low="Low"
                                              EnableTooltip="False" />
             </syncfusion:SfCartesianChart.Series>
         </syncfusion:SfCartesianChart>

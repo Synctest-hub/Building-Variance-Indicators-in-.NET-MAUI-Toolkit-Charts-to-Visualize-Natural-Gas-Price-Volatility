@@ -16,11 +16,9 @@ namespace DualBarChartDemo
             AddDataPoint(new DateTime(2014, 1, 1), 4.71);
             AddDataPoint(new DateTime(2016, 1, 1), 2.28);
             AddDataPoint(new DateTime(2018, 1, 1), 3.87);
-            AddDataPoint(new DateTime(2020, 1, 1), 2.09);
+            AddDataPoint(new DateTime(2020, 1, 1), 2.02);
             AddDataPoint(new DateTime(2022, 1, 1), 4.38);
-            AddDataPoint(new DateTime(2024, 1, 1), 2.11);
-
-           
+            AddDataPoint(new DateTime(2024, 1, 1), 3.18);
 
             // Process data to calculate variance between points
             ProcessData();
@@ -30,11 +28,11 @@ namespace DualBarChartDemo
         {
             Data.Add(new ChartDataModel
             {
-                year = year,
-                yValue = value,
+                Year = year,
+                YValue = value,
                 // Initialize to same value - will be updated later
-                low = value,
-                high = value
+                Low = value,
+                High = value
             });
         }
 
@@ -46,8 +44,8 @@ namespace DualBarChartDemo
             // For each point (except last), set high value to next point's value
             for (int i = 0; i < Data.Count - 1; i++)
             {
-                Data[i].low = Data[i].yValue;    
-                Data[i].high = Data[i + 1].yValue;  
+                Data[i].Low = Data[i].YValue;    
+                Data[i].High = Data[i + 1].YValue;  
             }
         }
     }
