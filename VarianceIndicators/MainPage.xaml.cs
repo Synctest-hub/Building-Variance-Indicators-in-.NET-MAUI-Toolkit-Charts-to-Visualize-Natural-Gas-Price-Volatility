@@ -1,8 +1,7 @@
 ﻿using Syncfusion.Maui.Toolkit.Charts;
+using Syncfusion.Maui.Toolkit.Graphics.Internals;
 using System.Collections.ObjectModel;
-using VarianceIndicators;
 using Font = Microsoft.Maui.Graphics.Font;
-using Microsoft.Maui.Graphics.Text;
 
 namespace VarianceIndicators
 {
@@ -54,8 +53,15 @@ namespace VarianceIndicators
             // Save canvas state before drawing
             canvas.SaveState();
 
-            // Calculate center of column
-            float centerX = (Left + Right) / 2;
+#if IOS
+            float offsetPercentage = 0.1f; 
+#else
+            float offsetPercentage = 0.2f;
+#endif
+
+            float columnWidth = Right - Left;
+            float offsetX = columnWidth * offsetPercentage;
+            float centerX = (Left + Right) / 2 + offsetX;
 
             // Draw line first
             canvas.StrokeColor = Colors.Black;
@@ -89,39 +95,20 @@ namespace VarianceIndicators
                 $"{changePercent:0}%" :
                 $"- {changePercent:0}%";
 
-            // Position text safely within visible area
-             float labelDistance = 9;
+            var labelStyle = new ChartAxisLabelStyle() { FontSize = 12, TextColor = arrowColor};
 
-            // Position text safely within visible area
-             float textY = isIncreasing ?
-                 Math.Max(Top - labelDistance, 15) :
-                 Math.Min(Bottom + labelDistance + 10, Bottom + 40);
+            var font = Font.Default;
 
-            canvas.FontColor = arrowColor;
-            canvas.FontSize = 12;
+            // Measure text size using canvas directly
+            SizeF textSize = canvas.GetStringSize(percentText, font, (float)labelStyle.FontSize);
 
-#if MACCATALYST
-
-            // Use MarkdownAttributedTextReader to create styled text
-            IAttributedText attributedText = MarkdownAttributedTextReader.Read(percentText);
-
-            // Draw text with proper positioning - works on all platforms
-            float textWidth = percentText.Length * 8;  // approximate width
-            float textHeight = 16;  // approximate height
-
-            // Setup color before drawing text
-            canvas.FontColor = arrowColor;
-
-            // Draw the text using common API that works on all platforms
-            canvas.DrawText(attributedText,
-                centerX - (textWidth / 2),  
-                textY - (textHeight / 2),   
-                textWidth, textHeight);
-#else 
-            canvas.DrawString(percentText, centerX, textY, HorizontalAlignment.Center);
-#endif 
+#if ANDROID || IOS
+           float textY = (float)(isIncreasing ? Top - (textSize.Height) : Bottom + (textSize.Height * 1.5));
+#else
+           float textY = isIncreasing ? Top - (textSize.Height * 3) : Bottom + (textSize.Height);
+#endif
+            canvas.DrawText(percentText, centerX - (textSize.Width / 2), textY, labelStyle);
             canvas.RestoreState();
-
         }
     }
 }

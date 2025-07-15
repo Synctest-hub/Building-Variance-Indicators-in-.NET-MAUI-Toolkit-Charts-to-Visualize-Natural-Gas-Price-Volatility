@@ -99,6 +99,7 @@
 
             <syncfusion:SfCartesianChart.Series>
                 <syncfusion:ColumnSeries ItemsSource="{Binding Data}"
+                                          Spacing="{OnPlatform Android=0.5,iOS=0.5}"
                                            XBindingPath="Year"
                                            YBindingPath="YValue"
                                            EnableTooltip="True"
