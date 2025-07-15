@@ -90,12 +90,16 @@ namespace VarianceIndicators
                 $"- {changePercent:0}%";
 
             // Position text safely within visible area
-            float textY = isIncreasing ?
-                Math.Max(Top - 20, 15) :
-                Math.Min(Bottom + 20, Bottom + 40);
+             float labelDistance = 9;
+
+            // Position text safely within visible area
+             float textY = isIncreasing ?
+                 Math.Max(Top - labelDistance, 15) :
+                 Math.Min(Bottom + labelDistance + 10, Bottom + 40);
 
             canvas.FontColor = arrowColor;
             canvas.FontSize = 12;
+
 #if MACCATALYST
 
             // Use MarkdownAttributedTextReader to create styled text
