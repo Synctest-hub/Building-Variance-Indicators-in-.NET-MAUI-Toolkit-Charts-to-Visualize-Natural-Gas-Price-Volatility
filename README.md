@@ -1,6 +1,6 @@
 # Visualizing Natural Gas Price Volatility with Custom Variance Indicators in .NET MAUI
 
-Discover how to build sophisticated price volatility visualizations using variance indicators with [Syncfusion®'s .NET MAUI Toolkit Charts](https://www.syncfusion.com/maui-controls/maui-cartesian-charts).
+Discover how to build sophisticated price volatility visualizations using variance indicators with [Syncfusionï¿½'s .NET MAUI Toolkit Charts](https://www.syncfusion.com/maui-controls/maui-cartesian-charts).
 
 ## Overview
 
@@ -33,18 +33,18 @@ The implementation leverages custom renderers in .NET MAUI Toolkit to create spe
 
 ## Technologies Used
 
-- **.NET MAUI** – Cross-platform UI framework
-- **Syncfusion® .NET MAUI Toolkit** – Advanced charting capabilities
-- **Custom Renderers** – Enhanced visualization components
-- **C# & XAML** – Implementation languages
+- **.NET MAUI** ï¿½ Cross-platform UI framework
+- **Syncfusionï¿½ .NET MAUI Toolkit** ï¿½ Advanced charting capabilities
+- **Custom Renderers** ï¿½ Enhanced visualization components
+- **C# & XAML** ï¿½ Implementation languages
 
-## Syncfusion® Controls Used
+## Syncfusionï¿½ Controls Used
 
 This project showcases the powerful customization of two key Syncfusion controls:
 
-- **[SfCartesianChart](https://help.syncfusion.com/cr/maui-toolkit/Syncfusion.Maui.Toolkit.Charts.SfCartesianChart.html)** – Foundation for price visualization
+- **[SfCartesianChart](https://help.syncfusion.com/cr/maui-toolkit/Syncfusion.Maui.Toolkit.Charts.SfCartesianChart.html)** ï¿½ Foundation for price visualization
 
-![VarianceIndicatorsDemo](https://github.com/user-attachments/assets/a637731a-a5c0-4a8d-a228-de600527f4f5)
+![VarianceIndicators](https://github.com/user-attachments/assets/4930c677-6b33-4830-bc96-555def1157db)
 
 ## Troubleshooting
 
