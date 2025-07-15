@@ -86,8 +86,8 @@ namespace DualBarChartDemo
 
             // Draw percentage text with clear formatting
             string percentText = isIncreasing ?
-                $"+{changePercent:0}%" :
-                $"-{changePercent:0}%";
+                $"{changePercent:0}%" :
+                $"- {changePercent:0}%";
 
             // Position text safely within visible area
             float textY = isIncreasing ?
@@ -96,12 +96,10 @@ namespace DualBarChartDemo
 
             canvas.FontColor = arrowColor;
             canvas.FontSize = 12;
-            canvas.Font = new Font("Arial", (int)FontWeight.Bold);
 #if MACCATALYST
-            String boldPercentText = $"**{percentText}**";
 
             // Use MarkdownAttributedTextReader to create styled text
-            IAttributedText attributedText = MarkdownAttributedTextReader.Read(boldPercentText);
+            IAttributedText attributedText = MarkdownAttributedTextReader.Read(percentText);
 
             // Draw text with proper positioning - works on all platforms
             float textWidth = percentText.Length * 8;  // approximate width

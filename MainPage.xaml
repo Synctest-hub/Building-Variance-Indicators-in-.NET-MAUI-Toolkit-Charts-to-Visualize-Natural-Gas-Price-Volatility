@@ -109,8 +109,7 @@
                 <local:RangeColumnSeriesExt ItemsSource="{Binding Data}"
                                              XBindingPath="Year"
                                              High="High"
-                                             Low="Low"
-                                             EnableTooltip="False" />
+                                             Low="Low" />
             </syncfusion:SfCartesianChart.Series>
         </syncfusion:SfCartesianChart>
     </Border>
