@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace DualBarChartDemo
+namespace VarianceIndicators
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

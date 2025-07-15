@@ -1,10 +1,9 @@
-using Syncfusion.Maui.Toolkit.Charts;
+﻿using Syncfusion.Maui.Toolkit.Charts;
 using System.Collections.ObjectModel;
-using Microsoft.Maui.Graphics;
+using VarianceIndicators;
 using Font = Microsoft.Maui.Graphics.Font;
-using Microsoft.Maui.Graphics.Text;
 
-namespace DualBarChartDemo
+namespace VarianceIndicators
 {
     public partial class MainPage : ContentPage
     {
@@ -114,7 +113,7 @@ namespace DualBarChartDemo
                 textY - (textHeight / 2),   
                 textWidth, textHeight);
 #else 
-            canvas.DrawString(percentText,centerX,textY,HorizontalAlignment.Center);
+            canvas.DrawString(percentText, centerX, textY, HorizontalAlignment.Center);
 #endif 
             canvas.RestoreState();
 

@@ -1,4 +1,4 @@
-﻿namespace DualBarChartDemo
+﻿namespace VarianceIndicators
 {
     public partial class AppShell : Shell
     {

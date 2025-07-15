@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Syncfusion.Maui.Toolkit.Hosting;
 
-namespace DualBarChartDemo
+namespace VarianceIndicators
 {
     public static class MauiProgram
     {

@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace DualBarChartDemo
+namespace VarianceIndicators
 {
     [Application]
     public class MainApplication : MauiApplication

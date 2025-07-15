@@ -14,17 +14,17 @@
 		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
 
 		<OutputType>Exe</OutputType>
-		<RootNamespace>DualBarChartDemo</RootNamespace>
+		<RootNamespace>VarianceIndicators</RootNamespace>
 		<UseMaui>true</UseMaui>
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
 		<!-- Display name -->
-		<ApplicationTitle>DualBarChartDemo</ApplicationTitle>
+		<ApplicationTitle>VarianceIndicators</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.dualbarchartdemo</ApplicationId>
+		<ApplicationId>com.companyname.varianceindicators</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -62,8 +62,7 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
-		<PackageReference Include="Microsoft.Maui.Graphics.Text.Markdig" Version="9.0.90" />
-		<PackageReference Include="Syncfusion.Maui.Toolkit" Version="*"/>
+		<PackageReference Include="Syncfusion.Maui.Toolkit" Version="1.0.5" />
 	</ItemGroup>
 
 </Project>

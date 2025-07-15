@@ -2,7 +2,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 
-namespace DualBarChartDemo
+namespace VarianceIndicators
 {
     public class ChartViewModel
     {

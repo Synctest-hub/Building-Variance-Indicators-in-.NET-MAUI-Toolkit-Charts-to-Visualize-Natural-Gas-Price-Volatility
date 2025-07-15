@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace DualBarChartDemo
+namespace VarianceIndicators
 {
     public class Program
     {
