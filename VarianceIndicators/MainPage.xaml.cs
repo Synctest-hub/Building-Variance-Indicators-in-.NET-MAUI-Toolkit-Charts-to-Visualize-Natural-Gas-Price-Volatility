@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using VarianceIndicators;
 using Font = Microsoft.Maui.Graphics.Font;
+using Microsoft.Maui.Graphics.Text;
 
 namespace VarianceIndicators
 {
