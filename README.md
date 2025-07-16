@@ -1,6 +1,6 @@
 # Visualizing Natural Gas Price Volatility with Custom Variance Indicators in .NET MAUI
 
-Discover how to build sophisticated price volatility visualizations using variance indicators with [Syncfusion�'s .NET MAUI Toolkit Charts](https://www.syncfusion.com/maui-controls/maui-cartesian-charts).
+Discover how to build sophisticated price volatility visualizations using variance indicators with [Syncfusion's .NET MAUI Toolkit Charts](https://www.syncfusion.com/maui-controls/maui-cartesian-charts).
 
 ## Overview
 
@@ -33,16 +33,16 @@ The implementation leverages custom renderers in .NET MAUI Toolkit to create spe
 
 ## Technologies Used
 
-- **.NET MAUI** � Cross-platform UI framework
-- **Syncfusion� .NET MAUI Toolkit** � Advanced charting capabilities
-- **Custom Renderers** � Enhanced visualization components
-- **C# & XAML** � Implementation languages
+- **.NET MAUI:** Cross-platform UI framework
+- **Syncfusion .NET MAUI Toolkit:** Advanced charting capabilities
+- **Custom Renderers:** Enhanced visualization components
+- **C# & XAML:** Implementation languages
 
-## Syncfusion� Controls Used
+## Syncfusion Controls Used
 
 This project showcases the powerful customization of two key Syncfusion controls:
 
-- **[SfCartesianChart](https://help.syncfusion.com/cr/maui-toolkit/Syncfusion.Maui.Toolkit.Charts.SfCartesianChart.html)** � Foundation for price visualization
+- **[SfCartesianChart](https://help.syncfusion.com/cr/maui-toolkit/Syncfusion.Maui.Toolkit.Charts.SfCartesianChart.html):** Foundation for price visualization
 
 ![VarianceIndicators](https://github.com/user-attachments/assets/4930c677-6b33-4830-bc96-555def1157db)
 
@@ -51,3 +51,5 @@ This project showcases the powerful customization of two key Syncfusion controls
 ### Path Too Long Exception
 
 If you are facing a "Path too long" exception when building this example project, close Visual Studio and rename the repository to a shorter name before building the project.
+
+For a step-by-step procedure, refer to the blog:

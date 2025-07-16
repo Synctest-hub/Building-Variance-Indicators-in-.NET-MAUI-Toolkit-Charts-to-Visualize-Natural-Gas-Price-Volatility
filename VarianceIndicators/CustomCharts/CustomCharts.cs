@@ -15,11 +15,12 @@ namespace VarianceIndicators
 
     public partial class RangeColumnSegmentExt : RangeColumnSegment
     {
-        float offsetPercentage;
-        float topArrowTextGap;
-        float bottomArrowTextGap;
+        float offsetPercentage = 0.2f;
+        float topArrowTextGap = 1.0f;
+        float bottomArrowTextGap = 1.0f;
 
         protected override void Draw(ICanvas canvas)
+
         {
             // Call base layout first
             base.OnLayout();
@@ -31,6 +32,7 @@ namespace VarianceIndicators
 
             // Skip last segment or if there's no change
             var itemsSource = Series.ItemsSource as ObservableCollection<ChartDataModel>;
+
             if (Index == itemsSource?.Count - 1 || dataPoint.Low == dataPoint.High)
                 return;
 
@@ -47,20 +49,18 @@ namespace VarianceIndicators
             // Save canvas state before drawing
             canvas.SaveState();
 
-#if IOS
-     offsetPercentage = 0.1f;
-     topArrowTextGap = 1f;
-     bottomArrowTextGap = 1.5f;
-#elif ANDROID
-     offsetPercentage = 0.2f;
-     topArrowTextGap = 1f;
-     bottomArrowTextGap = 1.5f;
-#else
-    offsetPercentage = 0.2f;
-    topArrowTextGap = 3f;
-    bottomArrowTextGap = 1f;
-#endif
+            float arrowSize = 6;
 
+#if IOS
+          offsetPercentage = 0.1f;
+          topArrowTextGap = 2.0f; 
+#elif MACCATALYST
+          topArrowTextGap = 2.0f;
+#elif WINDOWS
+          topArrowTextGap = 3.0f;
+#elif ANDROID
+            bottomArrowTextGap = 1.5f;
+#endif
 
             float columnWidth = Right - Left;
             float offsetX = columnWidth * offsetPercentage;
@@ -72,7 +72,6 @@ namespace VarianceIndicators
             canvas.DrawLine(centerX, Top, centerX, Bottom);
 
             // Draw arrow
-            float arrowSize = 6;
             var arrowPath = new PathF();
 
             // Draw arrow based on direction
@@ -93,7 +92,8 @@ namespace VarianceIndicators
             canvas.FillColor = Colors.Black;
             canvas.FillPath(arrowPath);
 
-            // Draw percentage text with clear formatting.
+            // Draw percentage text with clear formatting
+
             string percentText = isIncreasing ?
                 $"{changePercent:0}%" :
                 $"- {changePercent:0}%";
@@ -101,10 +101,11 @@ namespace VarianceIndicators
             var labelStyle = new ChartAxisLabelStyle() { FontSize = 12, TextColor = arrowColor };
             var font = Font.Default;
 
-            // Measure text size using canvas.
-            SizeF textSize = canvas.GetStringSize(percentText, font, (float)labelStyle.FontSize);
-            float textY = isIncreasing ? Top - (textSize.Height * topArrowTextGap) : Bottom + (textSize.Height * bottomArrowTextGap);
+            // Measure text size using canvas directly
 
+            SizeF textSize = canvas.GetStringSize(percentText, font, (float)labelStyle.FontSize);
+
+            float textY = (float)(isIncreasing ? Top - (textSize.Height * topArrowTextGap) : Bottom + (textSize.Height * bottomArrowTextGap));
             canvas.DrawText(percentText, centerX - (textSize.Width / 2), textY, labelStyle);
             canvas.RestoreState();
         }

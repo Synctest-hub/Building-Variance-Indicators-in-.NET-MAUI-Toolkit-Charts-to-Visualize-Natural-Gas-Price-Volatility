@@ -94,6 +94,11 @@
                     <syncfusion:NumericalAxis.Title>
                         <syncfusion:ChartAxisTitle Text="Price (USD per Million BTU)" />
                     </syncfusion:NumericalAxis.Title>
+                    <syncfusion:NumericalAxis.MajorGridLineStyle>
+                        <syncfusion:ChartLineStyle StrokeWidth="{OnPlatform Android=0.0,iOS=0.0}" />
+                    </syncfusion:NumericalAxis.MajorGridLineStyle>
+
+
                 </syncfusion:NumericalAxis>
             </syncfusion:SfCartesianChart.YAxes>
 
