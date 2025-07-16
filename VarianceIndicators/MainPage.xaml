@@ -65,10 +65,10 @@
                       VerticalOptions="Center"/>
 
                     <StackLayout Grid.Column="1" Orientation="Vertical" HorizontalOptions="Start">
-                        <Label Text="Building Variance Indicators in .NET MAUI Toolkit Charts to Visualize Natural Gas Price Volatility"
+                        <Label Text="Building Variance Indicators to Visualize Natural Gas Price Volatility"
                                FontAttributes="Bold"
                                FontSize="{OnPlatform Android=12,Default=16,iOS=12}" />
-                        <Label Text="Natural Gas Price Volatility Analysis 2014-2024"
+                        <Label Text="Visual Analysis of Natural Gas Price Volatility (2014–2024)"
                                FontSize="{OnPlatform Android=10,Default=12,iOS=10}" />
                     </StackLayout>
                 </Grid>
