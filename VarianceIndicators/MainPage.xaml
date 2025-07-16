@@ -100,12 +100,12 @@
             <syncfusion:SfCartesianChart.Series>
                 <syncfusion:ColumnSeries ItemsSource="{Binding Data}"
                                           Spacing="{OnPlatform Android=0.5,iOS=0.5}"
-                                           XBindingPath="Year"
-                                           YBindingPath="YValue"
-                                           EnableTooltip="True"
-                                           Fill="#7bb4eb"
-                                           ShowDataLabels="False"
-                                           TooltipTemplate="{StaticResource tooltipTemplate}">
+                                          XBindingPath="Year"
+                                          YBindingPath="YValue"
+                                          EnableTooltip="True"
+                                          Fill="#7bb4eb"
+                                          ShowDataLabels="False"
+                                          TooltipTemplate="{StaticResource tooltipTemplate}">
                 </syncfusion:ColumnSeries>
                 <local:RangeColumnSeriesExt ItemsSource="{Binding Data}"
                                              XBindingPath="Year"
