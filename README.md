@@ -40,7 +40,7 @@ The implementation leverages custom renderers in .NET MAUI Toolkit to create spe
 
 ## Syncfusion Controls Used
 
-This project showcases the powerful customization of two key Syncfusion controls:
+This project showcases the powerful customization of Syncfusion control:
 
 - **[SfCartesianChart](https://help.syncfusion.com/cr/maui-toolkit/Syncfusion.Maui.Toolkit.Charts.SfCartesianChart.html):** Foundation for price visualization
 

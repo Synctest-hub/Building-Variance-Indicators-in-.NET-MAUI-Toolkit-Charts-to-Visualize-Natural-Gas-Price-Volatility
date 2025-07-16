@@ -92,7 +92,6 @@ namespace VarianceIndicators
             canvas.FillPath(arrowPath);
 
             // Draw percentage text with clear formatting
-
             string percentText = isIncreasing ?
                 $"{changePercent:0}%" :
                 $"- {changePercent:0}%";
@@ -101,10 +100,9 @@ namespace VarianceIndicators
             var font = Font.Default;
 
             // Measure text size using canvas directly
-
             SizeF textSize = canvas.GetStringSize(percentText, font, (float)labelStyle.FontSize);
-
             float textY = (float)(isIncreasing ? Top - (textSize.Height * topArrowTextGap) : Bottom + (textSize.Height * bottomArrowTextGap));
+
             canvas.DrawText(percentText, centerX - (textSize.Width / 2), textY, labelStyle);
             canvas.RestoreState();
         }
