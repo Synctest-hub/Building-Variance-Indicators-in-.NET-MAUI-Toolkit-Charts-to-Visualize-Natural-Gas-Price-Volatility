@@ -20,7 +20,6 @@ namespace VarianceIndicators
         float bottomArrowTextGap = 1.0f;
 
         protected override void Draw(ICanvas canvas)
-
         {
             // Call base layout first
             base.OnLayout();
@@ -52,12 +51,12 @@ namespace VarianceIndicators
             float arrowSize = 6;
 
 #if IOS
-          offsetPercentage = 0.1f;
-          topArrowTextGap = 2.0f; 
+            offsetPercentage = 0.1f;
+            topArrowTextGap = 2.0f; 
 #elif MACCATALYST
-          topArrowTextGap = 2.0f;
+            topArrowTextGap = 2.0f;
 #elif WINDOWS
-          topArrowTextGap = 3.0f;
+            topArrowTextGap = 3.0f;
 #elif ANDROID
             bottomArrowTextGap = 1.5f;
 #endif
